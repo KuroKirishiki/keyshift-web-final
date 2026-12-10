@@ -10,7 +10,25 @@ const dataset = [
   ['hollow-knight',367520,'Hollow Knight','Steam','Global','Инди',399,699,'Под руинами Халлоунеста','Спуститесь в заброшенное королевство и откройте его тайны.','#343f83'],
   ['control',870780,'Control Ultimate Edition','PlayStation','Европа','Экшен',1099,2199,'Войти в Старейший дом','Джесси Фейден разгадывает тайны бюро и управляет сверхъестественными силами.','#923948'],
   ['disco',632470,'Disco Elysium','Steam','Global','Ролевая',529,1599,'Расследование в Ревашоле','Детективная ролевая игра, где каждое решение меняет ход расследования.','#716745'],
-  ['subnautica',264710,'Subnautica','Xbox','Global','Выживание',999,999,'Погружение в неизвестность','Исследуйте океан на чужой планете, добывайте ресурсы и стройте подводные базы.','#207391']
+  ['subnautica',264710,'Subnautica','Xbox','Global','Выживание',999,999,'Погружение в неизвестность','Исследуйте океан на чужой планете, добывайте ресурсы и стройте подводные базы.','#207391'],
+  ['witcher-3',292030,'The Witcher 3: Wild Hunt','Steam','Global','Ролевая',799,1599,'Путь ведьмака','Отправляйтесь на поиски Цири, заключайте контракты и исследуйте Северные королевства.','#52665d'],
+  ['baldurs-gate-3',1086940,"Baldur’s Gate 3",'Steam','Global','Ролевая',2899,3499,'Соберите отряд','Решайте судьбу Фаэруна и выбирайте, кому доверить тайну личинки иллитидов.','#8a5e38'],
+  ['kingdom-come-2',1771300,'Kingdom Come: Deliverance II','Steam','Европа','Ролевая',2699,3999,'По дорогам Богемии','Вернитесь к истории Индржиха и исследуйте города и деревни средневековой Богемии.','#6a632e'],
+  ['sekiro',814380,'Sekiro: Shadows Die Twice','Xbox','Global','Экшен',1899,3199,'Испытание клинка','Освойте парирование и отправьтесь в путь по Японии эпохи Сэнгоку.','#92643f'],
+  ['resident-evil-4',2050650,'Resident Evil 4','PlayStation','Европа','Хоррор',1599,2699,'Спасение в глуши','Леон Кеннеди ищет дочь президента в деревне, которую захватила таинственная секта.','#664f3d'],
+  ['death-stranding',1850570,'Death Stranding Director’s Cut','PlayStation','Европа','Приключения',1549,2699,'Соединяя города','Сэм Бриджес прокладывает маршруты между изолированными поселениями.','#4c686a'],
+  ['ghost-of-tsushima',2215430,'Ghost of Tsushima Director’s Cut','PlayStation','Европа','Открытый мир',2699,3799,'Стать Призраком','Дзин Сакай защищает Цусиму и ищет собственный путь в войне.','#646343'],
+  ['horizon-forbidden-west',2420110,'Horizon Forbidden West Complete Edition','PlayStation','Европа','Открытый мир',2399,3499,'Путь на Запретный Запад','Элой исследует далёкие земли, знакомится с новыми племенами и сражается с машинами.','#5e7184'],
+  ['forza-horizon-5',1551360,'Forza Horizon 5','Xbox','Европа','Гонки',2199,3599,'Фестиваль в Мексике','Соберите свой гараж и гоняйте по пустыне, джунглям и улицам Гуанахуато.','#915653'],
+  ['hi-fi-rush',1817230,'Hi-Fi RUSH','Xbox','Global','Экшен',899,1499,'В ритме боя','Помогите Чаю бросить вызов корпорации и сражайтесь в такт музыке.','#a36455'],
+  ['ori',1057090,'Ori and the Will of the Wisps','Xbox','Global','Приключения',749,1499,'За пределами Нибеля','Ори отправляется искать друга в лесу с собственными тайнами.','#504c83'],
+  ['sea-of-thieves',1172620,'Sea of Thieves','Xbox','Global','Приключения',1499,2399,'Поднять паруса','Соберите экипаж, отправьтесь за сокровищами и исследуйте острова.','#2b666b'],
+  ['lies-of-p',1627720,'Lies of P','Steam','Global','Ролевая',1999,2999,'За кулисами Крата','Исследуйте город, захваченный марионетками, и выбирайте между правдой и ложью.','#66677e'],
+  ['celeste',504230,'Celeste','Steam','Global','Платформер',399,799,'На вершину горы','Помогите Мэдлин преодолеть сложные платформенные испытания на пути к вершине.','#685891'],
+  ['stardew-valley',413150,'Stardew Valley','Steam','Global','Симулятор',449,599,'Новая жизнь в долине','Восстановите заброшенную ферму и познакомьтесь с жителями Пеликан-Тауна.','#966238'],
+  ['it-takes-two',1426210,'It Takes Two','PlayStation','Европа','Кооператив',1299,2199,'Приключение для двоих','Коди и Мэй проходят испытания, в которых партнёры дополняют друг друга.','#996b54'],
+  ['portal-2',620,'Portal 2','Steam','Global','Головоломка',289,599,'Возвращение в Aperture','Решайте пространственные головоломки с портальной пушкой в одиночку или в кооперативе.','#4f7b8e'],
+  ['no-mans-sky',275850,"No Man’s Sky",'Xbox','Global','Выживание',1699,2499,'За пределами звёздной системы','Исследуйте планеты, стройте базы и прокладывайте маршрут через галактику.','#774c67']
 ];
 
 export const games = dataset.map(([id, app, title, platform, region, genre, price, old, headline, description, color]) => ({
@@ -18,10 +36,13 @@ export const games = dataset.map(([id, app, title, platform, region, genre, pric
   discount: Math.round(100 * (old - price) / old)
 }));
 export const byId = Object.fromEntries(games.map(game => [game.id, game]));
-export const featured = games.slice(0, 5);
+export const featured = ['cyberpunk', 'kingdom-come-2', 'ghost-of-tsushima', 'forza-horizon-5', 'elden-ring'].map(id => byId[id]);
 export const genres = ['Все', ...new Set(games.map(game => game.genre))];
 export const money = value => new Intl.NumberFormat('ru-RU').format(value) + ' ₽';
 
 export function artwork(game, file = 'header.jpg') {
   return 'https://cdn.cloudflare.steamstatic.com/steam/apps/' + game.app + '/' + file;
 }
+export const platforms = ['Steam', 'Xbox', 'PlayStation'];
+export const gameUrl = game => './game.html?game=' + encodeURIComponent(game.id);
+export const platformUrl = platform => './?platform=' + encodeURIComponent(platform) + '#catalog';

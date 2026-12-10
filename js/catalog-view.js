@@ -1,5 +1,5 @@
-import { artwork, featured, games, gameUrl, genres, platforms } from './catalog.js';
-import { icon } from './chrome.js';
+import { artwork, featured, games, gameUrl, genres, platforms, platformUrl } from './catalog.js';
+import { platformLogo } from './chrome.js?v=1.3.0';
 import { mediaFor } from './media.js';
 
 export function mountCatalog({card, price}) {
@@ -12,13 +12,12 @@ export function mountCatalog({card, price}) {
   const order = { low: (a, b) => a.price - b.price, high: (a, b) => b.price - a.price, discount: (a, b) => b.discount - a.discount };
   let selectedGenre = 'Все';
   let slide = 0;
-  const shelfNames = {Steam: 'Ключи для ПК', Xbox: 'Игры для Xbox', PlayStation: 'Игры для PlayStation'};
 
   function renderHero() {
     const game = featured[slide];
     const fallback = mediaFor(game.app).screenshots[0].large;
     $('hero').innerHTML = `<div class="hero-copy">
-        <p class="eyebrow"><span class="signal"></span> В ЦЕНТРЕ ВНИМАНИЯ</p>
+        <p class="spotlight-label">В центре внимания</p>
         <h1>${game.title}</h1>
         <div class="hero-meta"><span>${game.platform}</span><span>${game.genre}</span></div>
         <p class="hero-desc">${game.headline}. <span>${game.description}</span></p>
@@ -28,11 +27,18 @@ export function mountCatalog({card, price}) {
       </div>
       <div class="hero-media" style="--game-color:${game.color}">
         <img class="hero-art" alt="" src="${artwork(game, 'library_hero.jpg')}" data-fallback="${fallback}" fetchpriority="high">
-        <span class="hero-index" aria-hidden="true">${String(slide + 1).padStart(2, '0')} / ${String(featured.length).padStart(2, '0')}</span>
       </div>`;
     $('thumbs').querySelectorAll('button').forEach(button => {
       button.setAttribute('aria-pressed', String(Number(button.dataset.id) === slide));
     });
+  }
+
+  function selectSlide(index, focus = false) {
+    if (slide !== index) {
+      slide = index;
+      renderHero();
+    }
+    if (focus) $('thumbs').children[index].focus();
   }
 
   const searchable = value => value.toLocaleLowerCase('ru').replace(/[’']/g, '');
@@ -87,11 +93,27 @@ export function mountCatalog({card, price}) {
 
   readUrl();
   $('genres').innerHTML = genres.map(genre => `<button type="button" class="chip" data-catalog="genre" data-id="${genre}">${genre}</button>`).join('');
-  $('platform-shelf').innerHTML = platforms.map(name => `<a href="./?platform=${name}#catalog" data-platform="${name}" class="platform-tile ${name.toLowerCase()}">${icon(name.toLowerCase())}<span><strong>${name}</strong><small>${shelfNames[name]}</small></span><i aria-hidden="true">↗</i></a>`).join('');
+  const counts = new Intl.PluralRules('ru');
+  const forms = {one: 'игра', few: 'игры', many: 'игр', other: 'игр'};
+  $('platform-shelf').innerHTML = platforms.map(name => {
+    const count = games.filter(game => game.platform === name).length;
+    return `<a href="${platformUrl(name)}" data-platform="${name}" class="platform-tile">${platformLogo(name)}<span><strong>${name}</strong><small>${count} ${forms[counts.select(count)]}</small></span></a>`;
+  }).join('');
   $('offers-list').innerHTML = [...games].sort((a, b) => b.discount - a.discount).slice(0, 4).map(game => card(game, true)).join('');
   $('thumbs').innerHTML = featured.map((game, index) => `<button type="button" class="thumb" data-catalog="slide" data-id="${index}" aria-label="${game.title}" style="--game-color:${game.color}"><img alt="" src="${artwork(game)}"><span>${game.title}</span></button>`).join('');
   renderHero();
   renderCatalog();
+
+  $('thumbs').addEventListener('keydown', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    const index = Number(button.dataset.id);
+    const last = featured.length - 1;
+    const keys = {ArrowLeft: (index + last) % featured.length, ArrowRight: (index + 1) % featured.length, Home: 0, End: last};
+    if (!Object.hasOwn(keys, event.key)) return;
+    event.preventDefault();
+    selectSlide(keys[event.key], true);
+  });
 
   document.addEventListener('click', event => {
     const platformLink = event.target.closest('[data-platform]');
@@ -108,13 +130,7 @@ export function mountCatalog({card, price}) {
     const {catalog, id} = button.dataset;
     switch (catalog) {
       case 'slide':
-        slide = Number(id);
-        renderHero();
-        break;
-      case 'prev':
-      case 'next':
-        slide = (slide + featured.length + (catalog === 'next' ? 1 : -1)) % featured.length;
-        renderHero();
+        selectSlide(Number(id));
         break;
       case 'genre':
         selectedGenre = id;

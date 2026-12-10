@@ -1,7 +1,7 @@
 import { byId, money, artwork, gameUrl } from './catalog.js';
-import { coverLink, mountChrome } from './chrome.js?v=1.2.2';
-import { mountCatalog } from './catalog-view.js?v=1.2.2';
-import { mountGame } from './game-page.js';
+import { coverLink, mountChrome } from './chrome.js?v=1.3.0';
+import { mountCatalog } from './catalog-view.js?v=1.3.0';
+import { mountGame } from './game-page.js?v=1.3.0';
 import { storage } from './storage.js';
 
 const $ = id => document.getElementById(id);

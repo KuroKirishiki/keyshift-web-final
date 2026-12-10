@@ -5,23 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Интерактивный брендбук Keyshift.">
   <title>Брендбук — Keyshift</title>
-  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=1.2.2">
-  <link rel="stylesheet" href="./brandbook.css?v=1.2.2">
-  <script type="module" src="./js/brandbook.js"></script>
+  <link rel="icon" href="./assets/store-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css?v=1.4.0">
+  <link rel="stylesheet" href="./brandbook.css?v=1.4.0">
+  <script type="module" src="./js/brandbook.js?v=1.4.0"></script>
 </head>
 <body>
   <a class="skip" href="#main">К содержанию</a>
   <header class="top">
     <div class="wrap header-inner brand-header">
-      <a class="logo" href="./brandbook.html" aria-label="Брендбук Keyshift"><img src="./assets/icon.svg" alt="" width="32" height="32"><span>KEYSHIFT<span class="dot">.</span></span></a>
-      <nav class="nav" aria-label="Разделы брендбука"><a href="#brief">Бриф</a><a href="#color">Цвет</a><a href="#type">Шрифт</a><a href="#application">Применение</a></nav>
-      
+      <a class="logo" href="./brandbook.html" aria-label="Брендбук Keyshift"><img src="./assets/store-icon.svg" alt="" width="32" height="32"><span>KEYSHIFT<span class="dot">.</span></span></a>
+      <nav class="nav" aria-label="Разделы брендбука"><a href="#brief">Бриф</a><a href="#color">Цвет</a><a href="#type">Шрифт</a><a href="#application">Применение</a><a href="#export">Печать</a></nav>
+      <a class="shop-link" href="./">Витрина ↗</a>
     </div>
   </header>
   <main class="wrap brand-main" id="main">
+    <div class="book-intro"><div><h1>Брендбук <span>Keyshift</span></h1><p>Настройте айдентику и сразу посмотрите, как она выглядит на постере и карточке для соцсетей.</p></div><a class="secondary" href="#result">Смотреть макеты ↓</a></div>
     <form class="editor" id="brand-form">
-      <div class="book-intro"><p class="eyebrow"><span class="signal"></span> KEYSHIFT / АЙДЕНТИКА</p><h1>Интерактивный<br>брендбук</h1><p>Настройте оформление и посмотрите, как оно работает на постере и в соцсетях.</p></div>
       <section id="brief" class="editor-section" aria-labelledby="brief-heading">
         <h2 id="brief-heading">Бриф</h2>
         <dl class="brief-list"><dt>Аудитория</dt><dd data-copy="audience"></dd><dt>Цель</dt><dd data-copy="goal"></dd><dt>Характер</dt><dd data-copy="character"></dd></dl>
@@ -46,27 +46,31 @@
         <p class="type-sample" id="type-sample"></p>
       </section>
       <section id="application" class="editor-section" aria-labelledby="apply-heading">
-        <h2 id="apply-heading">Применение и печать</h2>
+        <h2 id="apply-heading">Применение</h2>
         <fieldset><legend>Композиция обоих макетов</legend><div class="layout-options">
           <label class="choice"><input type="radio" name="layoutId" value="signal"> Сигнал с края</label>
           <label class="choice"><input type="radio" name="layoutId" value="center"> В фокусе</label>
         </div></fieldset>
-        <div class="button-row"><button type="button" class="primary" id="print">Печать / PDF</button><button type="button" class="secondary" id="reset-brand">Сбросить черновик</button><a class="quiet" href="#result">К макетам ↓</a></div>
-        <p class="muted small">Черновик хранится в этом браузере. Ссылка открывает исходное оформление у других посетителей.</p>
+      </section>
+      <section id="export" class="editor-section" aria-labelledby="export-heading">
+        <h2 id="export-heading">Печать</h2>
+        <div class="button-row"><button type="button" class="primary" id="print">Печать / PDF</button><button type="button" class="secondary" id="reset-brand">Сбросить черновик</button></div>
+        <p class="muted small">Черновик сохраняется в этом браузере. Для экспорта выберите «Сохранить как PDF» в окне печати.</p>
         <p class="notice" id="brand-status" role="status" hidden></p>
       </section>
     </form>
     <article class="result" id="result" aria-labelledby="result-title">
       <div class="result-head">
-        <p class="eyebrow"><span class="signal"></span> ГОТОВЫЙ БРЕНДБУК</p>
+        <p class="eyebrow">Предпросмотр брендбука</p>
         <h2 id="result-title" data-copy="name"></h2><p class="result-slogan" data-copy="slogan"></p>
         <dl class="brief-list"><dt>Аудитория</dt><dd data-copy="audience"></dd><dt>Цель</dt><dd data-copy="goal"></dd><dt>Характер</dt><dd data-copy="character"></dd></dl>
         <dl class="brief-list"><dt>Палитра</dt><dd data-copy="palette"></dd><dt>Шрифт</dt><dd data-copy="type"></dd><dt>Композиция</dt><dd data-copy="layout"></dd></dl>
         <div class="print-swatches" id="active-colors"></div>
+        <p class="result-type" data-copy="sample" aria-label="Образец типографики"></p>
       </div>
       <div class="mockups">
-        <figure><figcaption>Постер</figcaption><div class="mock poster"><span class="mock-mark" aria-hidden="true">ϟ</span><p class="mock-label">ИГРОВЫЕ КЛЮЧИ</p><strong data-copy="name"></strong><p data-copy="slogan"></p></div></figure>
-        <figure><figcaption>Карточка для соцсетей</figcaption><div class="mock social"><span class="mock-mark" aria-hidden="true">ϟ</span><strong data-copy="name"></strong><p data-copy="slogan"></p><span class="mock-cta">В каталог ↗</span></div></figure>
+        <figure><figcaption>Постер</figcaption><div class="mock poster"><span class="mock-mark" aria-hidden="true"></span><p class="mock-label">ИГРОВЫЕ КЛЮЧИ</p><strong data-copy="name"></strong><p data-copy="slogan"></p></div></figure>
+        <figure><figcaption>Карточка для соцсетей</figcaption><div class="mock social"><span class="mock-mark" aria-hidden="true"></span><strong data-copy="name"></strong><p data-copy="slogan"></p><span class="mock-cta">В каталог ↗</span></div></figure>
       </div>
     </article>
     <noscript><p class="notice">Включите JavaScript для работы конструктора.</p></noscript>

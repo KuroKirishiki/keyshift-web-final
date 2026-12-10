@@ -23,6 +23,7 @@ const defaults = {
 const form = document.getElementById('brand-form');
 const result = document.getElementById('result');
 const status = document.getElementById('brand-status');
+const resetStatus = document.getElementById('reset-status');
 const copy = [...document.querySelectorAll('[data-copy]')];
 const field = name => form.elements.namedItem(name);
 const validText = (text, max) => typeof text === 'string' && text.length <= max;
@@ -50,7 +51,7 @@ document.getElementById('palettes').innerHTML = Object.entries(palettes).map(([i
 const variableNames = ['--sample-bg', '--sample-text', '--sample-accent', '--sample-ink'];
 
 function fillForm() {
-  for (const [key, value] of Object.entries(state)) field(key).value = value;
+  for (const key of Object.keys(defaults)) field(key).value = state[key];
 }
 
 function render() {
@@ -89,14 +90,19 @@ form.addEventListener('input', ({target}) => {
   const {name, value} = target;
   if (!Object.hasOwn(defaults, name)) return;
   state[name] = typeof defaults[name] === 'number' ? Number(value) : value;
-  disk.write(state);
+  resetStatus.textContent = '';
+  if (disk.write(state)) announce('');
   render();
 });
 document.getElementById('reset-brand').addEventListener('click', () => {
   state = structuredClone(defaults);
   fillForm();
   render();
-  if (disk.write(state)) announce('Демонстрационные настройки восстановлены.');
+  const saved = disk.write(state);
+  if (saved) announce('');
+  resetStatus.textContent = saved
+    ? 'Демонстрационные настройки восстановлены.'
+    : 'Демоверсия восстановлена до обновления страницы. Хранилище недоступно.';
 });
 document.getElementById('print').addEventListener('click', () => {
   if (form.reportValidity()) window.print();

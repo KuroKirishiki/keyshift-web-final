@@ -2,7 +2,7 @@ import { storage } from './storage.js';
 
 const palettes = {
   voltage: {name: 'Вольтаж', colors: ['#171c19', '#f3f6eb', '#caff47', '#171d0c']},
-  ultraviolet: {name: 'Ультрафиолет', colors: ['#191632', '#f5efff', '#d2baff', '#211533']},
+  ultraviolet: {name: 'Ультрафиолет', colors: ['#100d1b', '#faf6ff', '#c3a9ff', '#1e1039']},
   sunset: {name: 'Закат', colors: ['#fff0dd', '#30201c', '#9c3425', '#ffffff']}
 };
 const fonts = {
@@ -38,7 +38,9 @@ const disk = storage('keyshift-brandbook-v1', defaults, data => data
   && Object.hasOwn(palettes, data.paletteId) && Object.hasOwn(fonts, data.fontId) && Object.hasOwn(layouts, data.layoutId)
   && Number.isInteger(data.fontSize) && data.fontSize >= 20 && data.fontSize <= 52
   && [400, 600, 700].includes(data.fontWeight), announce);
-let state = disk.read();
+const keys = Object.keys(defaults);
+const saved = disk.read();
+let state = Object.fromEntries(keys.map(key => [key, saved[key]]));
 
 function swatches(colors) {
   return colors.slice(0, 3).map(color => `<span class="swatch" style="--swatch:${color}"></span>`).join('');
@@ -51,7 +53,7 @@ document.getElementById('palettes').innerHTML = Object.entries(palettes).map(([i
 const variableNames = ['--sample-bg', '--sample-text', '--sample-accent', '--sample-ink'];
 
 function fillForm() {
-  for (const key of Object.keys(defaults)) field(key).value = state[key];
+  for (const key of keys) field(key).value = state[key];
 }
 
 function render() {
@@ -60,7 +62,8 @@ function render() {
   const values = {
     ...brief, name: state.name.trim() || 'Название бренда', slogan: state.slogan.trim() || 'Слоган бренда',
     palette: palette.name, type: font.name + ' · ' + state.fontSize + ' px · ' + state.fontWeight,
-    layout: layouts[state.layoutId]
+    layout: layouts[state.layoutId],
+    sample: state.previewText || state.slogan || 'Пример текста'
   };
   copy.forEach(element => { element.textContent = values[element.dataset.copy]; });
   variableNames.forEach((variable, index) => {
@@ -74,9 +77,9 @@ function render() {
   }
   result.dataset.layout = state.layoutId;
   document.getElementById('font-output').textContent = state.fontSize + ' px';
-  document.getElementById('type-sample').textContent = state.previewText || state.slogan || 'Пример текста';
-  document.getElementById('active-colors').innerHTML = palette.colors.slice(0, 3)
-    .map((color, index) => `<span><i class="swatch" style="--swatch:${color}"></i>${['Фон', 'Текст', 'Акцент'][index]} ${color}</span>`).join('');
+  document.getElementById('type-sample').textContent = values.sample;
+  document.getElementById('active-colors').innerHTML = palette.colors
+    .map((color, index) => `<span><i class="swatch" style="--swatch:${color}"></i>${['Фон', 'Текст', 'Акцент', 'Текст на акценте'][index]} ${color}</span>`).join('');
   for (const key of ['name', 'slogan']) {
     const invalid = !state[key].trim();
     field(key).setCustomValidity(invalid ? document.getElementById(key + '-error').textContent : '');
@@ -104,8 +107,10 @@ document.getElementById('reset-brand').addEventListener('click', () => {
     ? 'Демонстрационные настройки восстановлены.'
     : 'Демоверсия восстановлена до обновления страницы. Хранилище недоступно.';
 });
-document.getElementById('print').addEventListener('click', () => {
-  if (form.reportValidity()) window.print();
+document.getElementById('print').addEventListener('click', async () => {
+  if (!form.reportValidity()) return;
+  await document.fonts.ready;
+  window.print();
 });
 
 fillForm();

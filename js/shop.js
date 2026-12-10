@@ -1,6 +1,6 @@
 import { byId, money, artwork, gameUrl } from './catalog.js';
-import { coverLink, mountChrome } from './chrome.js';
-import { mountCatalog } from './catalog-view.js';
+import { coverLink, mountChrome } from './chrome.js?v=1.2.2';
+import { mountCatalog } from './catalog-view.js?v=1.2.2';
 import { mountGame } from './game-page.js';
 import { storage } from './storage.js';
 

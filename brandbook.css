@@ -24,6 +24,8 @@ legend { color: var(--muted); padding: 0 0 .45rem; font-size: .85rem; }
 .color-preview { display: flex; justify-content: space-between; align-items: center; gap: .5rem; flex-wrap: wrap; }
 .color-preview span, .mock-cta { color: var(--sample-ink); background: var(--sample-accent); padding: .37rem .55rem; border-radius: .28rem; font-size: .8rem; }
 .type-sample { font-family: var(--sample-font); font-weight: var(--sample-weight); font-size: var(--sample-size); line-height: 1.16; min-height: 4.1rem; }
+.field { display: grid; align-content: start; min-width: 0; gap: .33rem; }
+.field output { color: var(--muted); font-size: .85rem; }
 .field-error { color: #ffad9e; }
 [aria-invalid=true] { border-color: #ffad9e !important; }
 .result { border: 1px solid var(--line); padding: clamp(.85rem, 2vw, 1.6rem); border-radius: .8rem; background: var(--panel); }

@@ -26,8 +26,8 @@
         <h2 id="brief-heading">Бриф</h2>
         <dl class="brief-list"><dt>Аудитория</dt><dd data-copy="audience"></dd><dt>Цель</dt><dd data-copy="goal"></dd><dt>Характер</dt><dd data-copy="character"></dd></dl>
         <div class="edit-pair">
-          <label>Название <input name="name" required maxlength="52" aria-describedby="name-error"><small id="name-error" class="field-error" hidden>Введите название бренда.</small></label>
-          <label>Слоган <input name="slogan" required maxlength="105" aria-describedby="slogan-error"><small id="slogan-error" class="field-error" hidden>Добавьте слоган.</small></label>
+          <div class="field"><label for="brand-name">Название</label><input id="brand-name" name="name" required maxlength="52" aria-describedby="name-error"><small id="name-error" class="field-error" hidden>Введите название бренда.</small></div>
+          <div class="field"><label for="brand-slogan">Слоган</label><input id="brand-slogan" name="slogan" required maxlength="105" aria-describedby="slogan-error"><small id="slogan-error" class="field-error" hidden>Добавьте слоган.</small></div>
         </div>
       </section>
       <section id="color" class="editor-section" aria-labelledby="color-heading">
@@ -41,7 +41,7 @@
           <label>Гарнитура<select name="fontId"><option value="golos">Golos Text</option><option value="plex">IBM Plex Mono</option></select></label>
           <label>Насыщенность<select name="fontWeight"><option value="400">Обычная · 400</option><option value="600">Полужирная · 600</option><option value="700">Жирная · 700</option></select></label>
         </div>
-        <label>Размер <output for="font-size" id="font-output"></output><input name="fontSize" id="font-size" type="range" min="20" max="52" step="1"></label>
+        <div class="field"><label for="font-size">Размер шрифта</label><output for="font-size" id="font-output"></output><input name="fontSize" id="font-size" type="range" min="20" max="52" step="1"></div>
         <label>Текст для пробы <textarea name="previewText" rows="2" maxlength="160"></textarea></label>
         <p class="type-sample" id="type-sample"></p>
       </section>
@@ -51,7 +51,7 @@
           <label class="choice"><input type="radio" name="layoutId" value="signal"> Сигнал с края</label>
           <label class="choice"><input type="radio" name="layoutId" value="center"> В фокусе</label>
         </div></fieldset>
-        <div class="button-row"><button type="button" class="primary" id="print">Печать / PDF</button><button type="button" class="secondary" id="reset-brand">Сбросить черновик</button></div>
+        <div class="button-row"><button type="button" class="primary" id="print">Печать / PDF</button><button type="button" class="secondary" id="reset-brand">Сбросить черновик</button><a class="quiet" href="#result">К макетам ↓</a></div>
         <p class="muted small">Черновик хранится в этом браузере. Ссылка открывает исходное оформление у других посетителей.</p>
         <p class="notice" id="brand-status" role="status" hidden></p>
       </section>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Локальный профиль, избранные игры и история заказов в Keyshift.">
+  <meta name="theme-color" content="#111313">
+  <title>Аккаунт — Keyshift</title>
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./shop-pages.css">
+  <script type="module" src="./js/shop.js"></script>
+</head>
+<body data-page="account">
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="top" id="site-header"></header>
+  <main class="wrap inner-page" id="main">
+    <p class="notice" id="storage-note" role="status" hidden></p>
+    <section class="account-banner" aria-labelledby="account-title">
+      <div class="account-avatar" aria-hidden="true" id="account-avatar">K</div>
+      <div><p class="eyebrow"><span class="signal"></span> ЛИЧНЫЙ КАБИНЕТ</p><h1 id="account-title">Мой аккаунт</h1><p id="account-welcome">Гость Keyshift</p></div>
+    </section>
+    <nav class="account-nav" aria-label="Разделы аккаунта">
+      <a href="#profile">Профиль</a><a href="#orders">Заказы и ключи <span id="order-total">0</span></a><a href="#favorite-games">Избранное <span id="favorite-total">0</span></a>
+    </nav>
+    <div class="account-grid">
+      <section id="profile" class="info-panel" aria-labelledby="profile-title">
+        <h2 id="profile-title">Профиль</h2>
+        <p class="muted">Имя, корзина, избранное и заказанные ключи хранятся в этом браузере.</p>
+        <form class="profile-form" id="profile-form">
+          <label for="profile-name">Отображаемое имя</label><input id="profile-name" name="displayName" maxlength="36" placeholder="Например, Player One">
+          <button type="submit" class="primary">Сохранить имя</button>
+          <p class="muted small" id="profile-status" role="status"></p>
+        </form>
+      </section>
+      <section id="orders" class="info-panel" aria-labelledby="orders-title">
+        <h2 id="orders-title">Заказы и ключи</h2>
+        <div id="account-orders"></div>
+      </section>
+    </div>
+    <section id="favorite-games" class="section" aria-labelledby="favorites-title">
+      <div class="section-head"><h2 id="favorites-title">Избранные игры</h2></div>
+      <div id="account-favorites" class="grid"></div>
+    </section>
+    <noscript><p class="notice">Включите JavaScript для доступа к локальному аккаунту.</p></noscript>
+  </main>
+  <footer class="footer" id="site-footer"></footer>
+</body>
+</html>

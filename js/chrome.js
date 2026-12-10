@@ -10,7 +10,7 @@ const icons = {
   playstation: '<path d="M10 19V4l5 1.8c1.8.7 2.8 1.7 2.8 3.7 0 1.5-.8 2.8-2.5 2.1l-1.8-.6M7.5 14l-4.3 1.6c-1.3.5-.8 1.5.4 1.9l4.3 1.3m6.6-4.2 5.5-.4c1.9.4 2.2 1.4.4 2l-7.3 2.6"/>',
 };
 export const icon = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`;
-const logo = '<img src="./assets/icon.svg" alt="" width="32" height="32"><span>KEYSHIFT<span class="dot">.</span></span>';
+const logo = '<img src="./assets/store-icon.svg" alt="" width="32" height="32"><span>KEYSHIFT<span class="dot">.</span></span>';
 const current = (value, page) => value === page ? ' aria-current="page"' : '';
 
 export function mountChrome(page) {

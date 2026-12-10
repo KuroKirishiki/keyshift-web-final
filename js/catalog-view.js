@@ -1,5 +1,6 @@
 import { artwork, featured, games, gameUrl, genres, platforms } from './catalog.js';
 import { icon } from './chrome.js';
+import { mediaFor } from './media.js';
 
 export function mountCatalog({card, price}) {
   const $ = id => document.getElementById(id);
@@ -13,17 +14,25 @@ export function mountCatalog({card, price}) {
   let slide = 0;
   const shelfNames = {Steam: 'Ключи для ПК', Xbox: 'Игры для Xbox', PlayStation: 'Игры для PlayStation'};
 
-  function renderHero(restoreThumb = false) {
+  function renderHero() {
     const game = featured[slide];
-    $('hero').innerHTML = `<img class="hero-art" alt="" src="${artwork(game, 'library_hero.jpg')}" fetchpriority="high">
-      <div class="hero-copy"><p class="eyebrow"><span class="signal"></span> В ЦЕНТРЕ ВНИМАНИЯ</p>
-        <h1>${game.title}</h1><p class="hero-desc">${game.headline}. ${game.description}</p>
-        <div class="price">${price(game)}</div>
-        <a class="primary" href="${gameUrl(game)}">Смотреть игру <span aria-hidden="true">↗</span></a>
-      </div><span class="hero-index" aria-hidden="true">${String(slide + 1).padStart(2, '0')} / ${String(featured.length).padStart(2, '0')}</span>`;
-    $('hero').style.setProperty('--game-color', game.color);
-    $('thumbs').innerHTML = featured.map((item, index) => `<button type="button" class="thumb" data-catalog="slide" data-id="${index}" aria-pressed="${index === slide}" aria-label="${item.title}" style="--game-color:${item.color}"><img alt="" src="${artwork(item)}"><span>${item.title}</span></button>`).join('');
-    if (restoreThumb) $('thumbs').querySelector('[aria-pressed=true]').focus();
+    const fallback = mediaFor(game.app).screenshots[0].large;
+    $('hero').innerHTML = `<div class="hero-copy">
+        <p class="eyebrow"><span class="signal"></span> В ЦЕНТРЕ ВНИМАНИЯ</p>
+        <h1>${game.title}</h1>
+        <div class="hero-meta"><span>${game.platform}</span><span>${game.genre}</span></div>
+        <p class="hero-desc">${game.headline}. <span>${game.description}</span></p>
+        <div class="hero-buy"><div class="price">${price(game)}</div>
+          <a class="primary" href="${gameUrl(game)}">Смотреть игру <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="hero-media" style="--game-color:${game.color}">
+        <img class="hero-art" alt="" src="${artwork(game, 'library_hero.jpg')}" data-fallback="${fallback}" fetchpriority="high">
+        <span class="hero-index" aria-hidden="true">${String(slide + 1).padStart(2, '0')} / ${String(featured.length).padStart(2, '0')}</span>
+      </div>`;
+    $('thumbs').querySelectorAll('button').forEach(button => {
+      button.setAttribute('aria-pressed', String(Number(button.dataset.id) === slide));
+    });
   }
 
   const searchable = value => value.toLocaleLowerCase('ru').replace(/[’']/g, '');
@@ -80,6 +89,7 @@ export function mountCatalog({card, price}) {
   $('genres').innerHTML = genres.map(genre => `<button type="button" class="chip" data-catalog="genre" data-id="${genre}">${genre}</button>`).join('');
   $('platform-shelf').innerHTML = platforms.map(name => `<a href="./?platform=${name}#catalog" data-platform="${name}" class="platform-tile ${name.toLowerCase()}">${icon(name.toLowerCase())}<span><strong>${name}</strong><small>${shelfNames[name]}</small></span><i aria-hidden="true">↗</i></a>`).join('');
   $('offers-list').innerHTML = [...games].sort((a, b) => b.discount - a.discount).slice(0, 4).map(game => card(game, true)).join('');
+  $('thumbs').innerHTML = featured.map((game, index) => `<button type="button" class="thumb" data-catalog="slide" data-id="${index}" aria-label="${game.title}" style="--game-color:${game.color}"><img alt="" src="${artwork(game)}"><span>${game.title}</span></button>`).join('');
   renderHero();
   renderCatalog();
 
@@ -99,7 +109,7 @@ export function mountCatalog({card, price}) {
     switch (catalog) {
       case 'slide':
         slide = Number(id);
-        renderHero(true);
+        renderHero();
         break;
       case 'prev':
       case 'next':
@@ -127,10 +137,10 @@ export function mountCatalog({card, price}) {
   });
   document.addEventListener('error', event => {
     if (event.target instanceof HTMLImageElement && event.target.matches('.hero-art')) {
-      if (event.target.dataset.fallback) event.target.hidden = true;
+      if (!event.target.dataset.fallback) event.target.hidden = true;
       else {
-        event.target.dataset.fallback = 'true';
-        event.target.src = artwork(featured[slide]);
+        event.target.src = event.target.dataset.fallback;
+        delete event.target.dataset.fallback;
       }
     }
   }, true);

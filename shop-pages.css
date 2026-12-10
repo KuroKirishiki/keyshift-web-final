@@ -51,10 +51,10 @@ dialog { background: var(--panel); }
   padding: clamp(1rem,2.8vw,2.4rem);
   animation: banner-fade .32s ease both;
 }
-.hero h1 { font-size: clamp(2.05rem,3.8vw,3.85rem); font-weight: 850; line-height: .96; letter-spacing: -.071em; }
+.hero h1 { font-size: clamp(2.05rem,3.8vw,3.25rem); font-weight: 850; line-height: .96; letter-spacing: -.071em; }
 .hero-meta, .hero-buy { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
 .hero-meta span { font: 500 .69rem var(--mono); color: #e4d7fa; border: 1px solid #6b548e; background: #36264e; border-radius: .32rem; padding: .3rem .47rem; }
-.hero-desc { max-width: 43ch; color: var(--muted); line-height: 1.45; }
+.hero-desc { max-width: 43ch; color: var(--muted); line-height: 1.45; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .hero-buy { align-items: start; flex-direction: column; gap: .72rem; }
 .hero-buy .price strong { font-size: 1.55rem; }
 .hero-media {

@@ -103,7 +103,7 @@ export function mountGame({price, card}) {
   target.innerHTML = `<nav class="crumbs" aria-label="Хлебные крошки"><a href="./#catalog">Каталог</a><a href="${platformUrl(game.platform)}">${game.platform}</a><span aria-current="page">${game.title}</span></nav>
     <section class="game-hero" style="--game-color:${game.color}">
       <img class="game-hero-art" alt="" src="${artwork(game, 'library_hero.jpg')}" fetchpriority="high">
-      <div class="game-hero-copy"><p class="eyebrow"><span class="signal"></span> ${game.genre.toLocaleUpperCase('ru')}</p>
+      <div class="game-hero-copy"><p class="game-genre">${game.genre}</p>
         <h1>${game.title}</h1><p>${game.headline}</p>
       </div>
     </section>

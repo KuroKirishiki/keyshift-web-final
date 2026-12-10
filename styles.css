@@ -36,7 +36,7 @@ img { display: block; max-width: 100%; }
 .logo { display: inline-flex; gap: .55rem; align-items: center; flex-shrink: 0; font-weight: 900; font-size: 1.33rem; letter-spacing: -.075em; }
 .logo img { flex: 0 0 auto; }
 .dot { color: var(--accent); }
-.nav, .header-actions, .arrows, .button-row { display: flex; align-items: center; gap: .65rem; }
+.nav, .header-actions, .button-row { display: flex; align-items: center; gap: .65rem; }
 .nav { gap: clamp(.65rem, 2vw, 1.55rem); font-size: .88rem; font-weight: 650; color: var(--muted); }
 .nav a:hover, .footer a:hover { color: var(--accent); }
 .search { margin-left: auto; display: flex; align-items: center; width: min(100%, 325px); position: relative; }
@@ -153,7 +153,6 @@ dialog::backdrop { background: #080909bd; backdrop-filter: blur(4px); }
   .search input { min-height: 37px; }
   :root { scroll-padding-top: 9.5rem; }
   .feature { margin-top: .85rem; }
-  .arrows { gap: .35rem; }
   .grid, .offers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
   .card-copy { padding: .56rem; }
   .help { grid-template-columns: 1fr; }

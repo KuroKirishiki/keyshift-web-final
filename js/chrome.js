@@ -5,11 +5,9 @@ const icons = {
   account: '<circle cx="12" cy="8" r="3.3"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/>',
   cart: '<path d="M2 3h3l3 12h11l3-9H6M9 20h.01M18 20h.01"/>',
   heart: '<path d="M20.8 5.9a5.3 5.3 0 0 0-7.5 0L12 7.2l-1.3-1.3a5.3 5.3 0 1 0-7.5 7.5l8.8 8 8.8-8a5.3 5.3 0 0 0 0-7.5Z"/>',
-  steam: '<circle cx="17.5" cy="6.5" r="4"/><circle cx="7.5" cy="17" r="3.1"/><path d="m10.5 16 7 1-3-7M1.5 15l4 2m4.7-2.8 4.1-5.3"/>',
-  xbox: '<circle cx="12" cy="12" r="9"/><path d="M5.2 6.1c4.3 0 10.1 4.7 13.4 12.2M18.8 6.1c-4.3 0-10.1 4.7-13.4 12.2"/>',
-  playstation: '<path d="M10 19V4l5 1.8c1.8.7 2.8 1.7 2.8 3.7 0 1.5-.8 2.8-2.5 2.1l-1.8-.6M7.5 14l-4.3 1.6c-1.3.5-.8 1.5.4 1.9l4.3 1.3m6.6-4.2 5.5-.4c1.9.4 2.2 1.4.4 2l-7.3 2.6"/>',
 };
 export const icon = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`;
+export const platformLogo = name => '<img class="platform-logo" src="./assets/' + name.toLowerCase() + '.svg" width="24" height="24" alt="">';
 const logo = '<img src="./assets/store-icon.svg" alt="" width="32" height="32"><span>KEYSHIFT<span class="dot">.</span></span>';
 const current = (value, page) => value === page ? ' aria-current="page"' : '';
 
@@ -31,7 +29,7 @@ export function mountChrome(page) {
   </div>
   <div class="platform-strip"><nav class="wrap platform-nav" aria-label="Игровые платформы">
     <a href="./#catalog" data-platform="">Все игры</a>
-    ${platforms.map(platform => `<a href="${platformUrl(platform)}" data-platform="${platform}">${icon(platform.toLowerCase())}${platform}</a>`).join('')}
+    ${platforms.map(platform => `<a href="${platformUrl(platform)}" data-platform="${platform}">${platformLogo(platform)}${platform}</a>`).join('')}
   </nav></div>`;
 
   document.getElementById('site-footer').innerHTML = `<div class="wrap footer-inner">

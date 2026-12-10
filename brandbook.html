@@ -3,74 +3,138 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Интерактивный брендбук Keyshift.">
-  <title>Брендбук — Keyshift</title>
+  <meta name="description" content="Keyshift — интерактивный брендбук игровой витрины. Настройте айдентику и соберите PDF.">
+  <meta name="theme-color" content="#141612">
+  <title>Keyshift — интерактивный брендбук</title>
   <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=1.2.2">
-  <link rel="stylesheet" href="./brandbook.css?v=1.2.2">
-  <script type="module" src="./js/brandbook.js"></script>
+  <link rel="stylesheet" href="./brandbook.css?v=2.0.0">
+  <script type="module" src="./js/brandbook.js?v=2.0.0"></script>
 </head>
 <body>
   <a class="skip" href="#main">К содержанию</a>
-  <header class="top">
-    <div class="wrap header-inner brand-header">
-      <a class="logo" href="./brandbook.html" aria-label="Брендбук Keyshift"><img src="./assets/icon.svg" alt="" width="32" height="32"><span>KEYSHIFT<span class="dot">.</span></span></a>
-      <nav class="nav" aria-label="Разделы брендбука"><a href="#brief">Бриф</a><a href="#color">Цвет</a><a href="#type">Шрифт</a><a href="#application">Применение</a></nav>
-      
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="logo" href="./brandbook.html"><img src="./assets/icon.svg" alt="" width="34" height="34">KEYSHIFT</a>
+      <nav aria-label="Разделы брендбука">
+        <a href="#brief">Бриф</a><a href="#color">Цвет</a><a href="#type">Шрифт</a><a href="#result">Итог</a>
+      </nav>
+      <a class="store-link" href="./">Витрина <span aria-hidden="true">↗</span></a>
     </div>
   </header>
-  <main class="wrap brand-main" id="main">
-    <form class="editor" id="brand-form">
-      <div class="book-intro"><p class="eyebrow"><span class="signal"></span> KEYSHIFT / АЙДЕНТИКА</p><h1>Интерактивный<br>брендбук</h1><p>Настройте оформление и посмотрите, как оно работает на постере и в соцсетях.</p></div>
-      <section id="brief" class="editor-section" aria-labelledby="brief-heading">
-        <h2 id="brief-heading">Бриф</h2>
-        <dl class="brief-list"><dt>Аудитория</dt><dd data-copy="audience"></dd><dt>Цель</dt><dd data-copy="goal"></dd><dt>Характер</dt><dd data-copy="character"></dd></dl>
-        <div class="edit-pair">
-          <div class="field"><label for="brand-name">Название</label><input id="brand-name" name="name" required maxlength="52" aria-describedby="name-error"><small id="name-error" class="field-error" hidden>Введите название бренда.</small></div>
-          <div class="field"><label for="brand-slogan">Слоган</label><input id="brand-slogan" name="slogan" required maxlength="105" aria-describedby="slogan-error"><small id="slogan-error" class="field-error" hidden>Добавьте слоган.</small></div>
-        </div>
-      </section>
-      <section id="color" class="editor-section" aria-labelledby="color-heading">
-        <h2 id="color-heading">Цвет</h2>
-        <fieldset><legend>Палитра</legend><div class="palette-picks" id="palettes"></div></fieldset>
-        <div class="color-preview"><strong>Цвет текста</strong><span>Цвет акцента</span></div>
-      </section>
-      <section id="type" class="editor-section" aria-labelledby="type-heading">
-        <h2 id="type-heading">Типографика</h2>
-        <div class="edit-pair">
-          <label>Гарнитура<select name="fontId"><option value="golos">Golos Text</option><option value="plex">IBM Plex Mono</option></select></label>
-          <label>Насыщенность<select name="fontWeight"><option value="400">Обычная · 400</option><option value="600">Полужирная · 600</option><option value="700">Жирная · 700</option></select></label>
-        </div>
-        <div class="field"><label for="font-size">Размер шрифта</label><output for="font-size" id="font-output"></output><input name="fontSize" id="font-size" type="range" min="20" max="52" step="1"></div>
-        <label>Текст для пробы <textarea name="previewText" rows="2" maxlength="160"></textarea></label>
-        <p class="type-sample" id="type-sample"></p>
-      </section>
-      <section id="application" class="editor-section" aria-labelledby="apply-heading">
-        <h2 id="apply-heading">Применение и печать</h2>
-        <fieldset><legend>Композиция обоих макетов</legend><div class="layout-options">
-          <label class="choice"><input type="radio" name="layoutId" value="signal"> Сигнал с края</label>
-          <label class="choice"><input type="radio" name="layoutId" value="center"> В фокусе</label>
-        </div></fieldset>
-        <div class="button-row"><button type="button" class="primary" id="print">Печать / PDF</button><button type="button" class="secondary" id="reset-brand">Сбросить черновик</button><a class="quiet" href="#result">К макетам ↓</a></div>
-        <p class="muted small">Черновик хранится в этом браузере. Ссылка открывает исходное оформление у других посетителей.</p>
-        <p class="notice" id="brand-status" role="status" hidden></p>
-      </section>
-    </form>
-    <article class="result" id="result" aria-labelledby="result-title">
-      <div class="result-head">
-        <p class="eyebrow"><span class="signal"></span> ГОТОВЫЙ БРЕНДБУК</p>
-        <h2 id="result-title" data-copy="name"></h2><p class="result-slogan" data-copy="slogan"></p>
-        <dl class="brief-list"><dt>Аудитория</dt><dd data-copy="audience"></dd><dt>Цель</dt><dd data-copy="goal"></dd><dt>Характер</dt><dd data-copy="character"></dd></dl>
-        <dl class="brief-list"><dt>Палитра</dt><dd data-copy="palette"></dd><dt>Шрифт</dt><dd data-copy="type"></dd><dt>Композиция</dt><dd data-copy="layout"></dd></dl>
-        <div class="print-swatches" id="active-colors"></div>
+
+  <main class="shell" id="main">
+    <section class="intro">
+      <div>
+        <h1>Интерактивный<br>брендбук<span>.</span></h1>
+        <p>Настройте айдентику Keyshift, посмотрите её на двух носителях и сохраните брендбук в PDF.</p>
+        <a class="button primary" href="#brief">Настроить бренд <span aria-hidden="true">↓</span></a>
       </div>
-      <div class="mockups">
-        <figure><figcaption>Постер</figcaption><div class="mock poster"><span class="mock-mark" aria-hidden="true">ϟ</span><p class="mock-label">ИГРОВЫЕ КЛЮЧИ</p><strong data-copy="name"></strong><p data-copy="slogan"></p></div></figure>
-        <figure><figcaption>Карточка для соцсетей</figcaption><div class="mock social"><span class="mock-mark" aria-hidden="true">ϟ</span><strong data-copy="name"></strong><p data-copy="slogan"></p><span class="mock-cta">В каталог ↗</span></div></figure>
-      </div>
-    </article>
+      <div class="intro-art" aria-hidden="true"><div class="orbit"></div><div class="bolt"></div></div>
+    </section>
+
     <noscript><p class="notice">Включите JavaScript для работы конструктора.</p></noscript>
+    <p class="notice" id="brand-status" role="status" hidden></p>
+
+    <div class="workspace">
+      <form class="editor" id="brand-form" aria-label="Настройки брендбука">
+        <section id="brief" class="editor-section" aria-labelledby="brief-heading">
+          <h2 id="brief-heading">Бриф</h2>
+          <dl class="facts">
+            <dt>Аудитория</dt><dd data-copy="audience"></dd>
+            <dt>Цель</dt><dd data-copy="goal"></dd>
+            <dt>Характер</dt><dd data-copy="character"></dd>
+          </dl>
+          <div class="field">
+            <label for="brand-name">Название</label>
+            <input id="brand-name" name="name" required maxlength="52" aria-describedby="name-error">
+            <small id="name-error" class="field-error" hidden>Введите название бренда.</small>
+          </div>
+          <div class="field">
+            <label for="brand-slogan">Слоган</label>
+            <input id="brand-slogan" name="slogan" required maxlength="105" aria-describedby="slogan-error">
+            <small id="slogan-error" class="field-error" hidden>Добавьте слоган.</small>
+          </div>
+        </section>
+
+        <section id="color" class="editor-section" aria-labelledby="color-heading">
+          <h2 id="color-heading">Цвет</h2>
+          <fieldset>
+            <legend>Палитра</legend>
+            <div class="palette-picks" id="palettes"></div>
+          </fieldset>
+          <div class="color-preview"><strong>Цвет текста</strong><span>Цвет акцента</span></div>
+        </section>
+
+        <section id="type" class="editor-section" aria-labelledby="type-heading">
+          <h2 id="type-heading">Типографика</h2>
+          <div class="edit-pair">
+            <label class="field">Гарнитура
+              <select name="fontId"><option value="golos">Golos Text</option><option value="plex">IBM Plex Mono</option></select>
+            </label>
+            <label class="field">Насыщенность
+              <select name="fontWeight"><option value="400">Обычная · 400</option><option value="600">Полужирная · 600</option><option value="700">Жирная · 700</option></select>
+            </label>
+          </div>
+          <div class="field">
+            <div class="field-line"><label for="font-size">Размер заголовка</label><output for="font-size" id="font-output"></output></div>
+            <input name="fontSize" id="font-size" type="range" min="20" max="52" step="1">
+          </div>
+          <label class="field">Текст для пробы<textarea name="previewText" rows="2" maxlength="160"></textarea></label>
+          <p class="type-sample" id="type-sample"></p>
+        </section>
+
+        <section id="application" class="editor-section" aria-labelledby="apply-heading">
+          <h2 id="apply-heading">Композиция</h2>
+          <fieldset>
+            <legend>Расположение текста на обоих макетах</legend>
+            <div class="layout-options">
+              <label class="choice"><input type="radio" name="layoutId" value="signal"> Сигнал с края</label>
+              <label class="choice"><input type="radio" name="layoutId" value="center"> В фокусе</label>
+            </div>
+          </fieldset>
+          <p class="hint">Черновик хранится в этом браузере. Другие посетители увидят исходную версию.</p>
+          <button type="button" class="button secondary" id="reset-brand">Восстановить демоверсию</button>
+          <p class="hint" id="reset-status" role="status"></p>
+        </section>
+      </form>
+
+      <article class="result" id="result" aria-labelledby="result-title">
+        <div class="result-bar">
+          <strong>Итоговый брендбук</strong>
+          <button type="button" class="button primary" id="print">Печать / PDF <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="result-head">
+          <h2 id="result-title" data-copy="name"></h2>
+          <p class="result-slogan" data-copy="slogan"></p>
+          <dl class="facts">
+            <dt>Аудитория</dt><dd data-copy="audience"></dd>
+            <dt>Цель</dt><dd data-copy="goal"></dd>
+            <dt>Характер</dt><dd data-copy="character"></dd>
+            <dt>Гарнитура</dt><dd data-copy="type"></dd>
+            <dt>Композиция</dt><dd data-copy="layout"></dd>
+          </dl>
+          <h3 class="palette-label">Палитра <span data-copy="palette"></span></h3>
+          <div class="print-swatches" id="active-colors"></div>
+        </div>
+        <div class="mockups">
+          <figure>
+            <figcaption>Постер</figcaption>
+            <div class="mock poster">
+              <div class="mock-art" aria-hidden="true"><div class="bolt"></div></div>
+              <div class="mock-copy"><p class="mock-label">Игровые ключи</p><strong data-copy="name"></strong><p data-copy="slogan"></p></div>
+            </div>
+          </figure>
+          <figure>
+            <figcaption>Карточка для соцсетей</figcaption>
+            <div class="mock social">
+              <div class="mock-art" aria-hidden="true"><div class="bolt"></div></div>
+              <div class="mock-copy"><strong data-copy="name"></strong><p data-copy="slogan"></p><span class="mock-cta">В каталог <span aria-hidden="true">↗</span></span></div>
+            </div>
+          </figure>
+        </div>
+      </article>
+    </div>
   </main>
-  <footer class="footer"><div class="wrap footer-inner"><strong>Keyshift · Брендбук</strong><p>Итоговая практическая работа по веб-дизайну</p></div></footer>
+  <footer class="shell site-footer"><strong>Keyshift</strong><a href="./">Игровая витрина ↗</a></footer>
 </body>
 </html>

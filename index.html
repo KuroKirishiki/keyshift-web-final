@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Keyshift — учебная витрина ключей к видеоиграм и интерактивный брендбук.">
+  <meta name="theme-color" content="#111313">
+  <title>Keyshift — игровые ключи</title>
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./js/shop.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="top">
+    <div class="wrap header-inner">
+      <a class="logo" href="./" aria-label="Keyshift, главная"><img src="./assets/icon.svg" alt="" width="32" height="32"><span>KEYSHIFT<span class="dot">.</span></span></a>
+      <nav class="nav" aria-label="Основное меню">
+        <a href="#catalog">Каталог</a><a href="#offers">Скидки</a><a href="./brandbook.html">Брендбук</a>
+      </nav>
+      <form class="search" role="search" id="search-form">
+        <span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Найти игру" aria-label="Поиск по названию" autocomplete="off">
+      </form>
+      <div class="header-actions">
+        <button type="button" class="icon" data-action="favorites" aria-label="Избранное">♡<span class="counter" id="fav-count" hidden></span></button>
+        <button type="button" class="icon" data-action="orders" aria-label="Заказы и ключи">▤</button>
+        <button type="button" class="icon" data-action="cart" aria-label="Корзина"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h3l3 12h11l3-9H6M9 20h.01M18 20h.01"/></svg><span class="counter" id="cart-count" hidden></span></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <p class="notice" id="storage-note" role="status" hidden></p>
+    <section class="feature" aria-label="Подборка игр">
+      <div class="hero" id="hero"></div>
+      <div class="feature-controls">
+        <div class="thumbs" id="thumbs" aria-label="Игры в подборке"></div>
+        <div class="arrows">
+          <button type="button" class="icon" data-action="prev" aria-label="Предыдущая игра">‹</button>
+          <button type="button" class="icon" data-action="next" aria-label="Следующая игра">›</button>
+        </div>
+      </div>
+    </section>
+    <section id="offers" class="section" aria-labelledby="offers-title">
+      <div class="section-head"><div><p class="eyebrow"><span class="signal"></span> ВЫГОДНЫЕ ПРЕДЛОЖЕНИЯ</p><h2 id="offers-title">Горячие скидки</h2></div><button type="button" class="quiet" data-action="deals">Все скидки ↗</button></div>
+      <div class="offers" id="offers-list"></div>
+    </section>
+    <section id="catalog" class="section" aria-labelledby="catalog-title">
+      <div class="section-head"><h2 id="catalog-title">Каталог игр</h2><p id="result-count" class="muted" role="status"></p></div>
+      <div class="filters">
+        <div id="genres" class="chips" aria-label="Жанры"></div>
+        <div class="filter-options">
+          <label>Платформа<select id="platform"><option value="">Все платформы</option><option>Steam</option><option>Xbox</option><option>PlayStation</option></select></label>
+          <label>Регион<select id="region"><option value="">Все регионы</option><option value="Global">Весь мир</option><option>Европа</option></select></label>
+          <label>Сортировка<select id="sort"><option value="popular">По популярности</option><option value="low">Сначала дешевле</option><option value="high">Сначала дороже</option><option value="discount">По размеру скидки</option></select></label>
+          <label class="check"><input type="checkbox" id="deals"> Со скидкой</label>
+          <button type="button" class="quiet" data-action="reset">Сбросить</button>
+        </div>
+      </div>
+      <div class="grid" id="products"></div>
+    </section>
+    <section class="section help" id="help" aria-labelledby="help-title">
+      <div><p class="eyebrow"><span class="signal"></span> ПОМОЩЬ</p><h2 id="help-title">Как всё работает</h2></div>
+      <div>
+        <details><summary>Как получить ключ?</summary><p>Добавьте игру в корзину и оформите демозаказ. Код появится на экране и в разделе «Заказы и ключи» в этом браузере.</p></details>
+        <details><summary>Как активировать ключ?</summary><p>В Steam откройте «Игры» → «Активировать в Steam». Для Xbox и PlayStation выберите пункт погашения кода в магазине нужной платформы. Учебный код служит для демонстрации.</p></details>
+        <details><summary>Что означает регион?</summary><p>Регион определяет, для какой страны должен быть зарегистрирован аккаунт для активации. Условия для каждого демонстрационного товара указаны в его карточке.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner"><a class="logo" href="./"><img src="./assets/icon.svg" alt="" width="30" height="30">KEYSHIFT<span class="dot">.</span></a><p>Учебная витрина. Цены, оплата и ключи демонстрационные.</p><a href="./brandbook.html">Интерактивный брендбук ↗</a></div></footer>
+  <dialog id="panel" aria-labelledby="panel-title"><div class="panel-top"><h2 id="panel-title"></h2><button class="icon" type="button" data-action="close" aria-label="Закрыть">×</button></div><div id="panel-content"></div></dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <noscript><p class="wrap notice">Включите JavaScript, чтобы открыть каталог и оформить демозаказ.</p></noscript>
+</body>
+</html>
